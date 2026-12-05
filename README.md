@@ -234,7 +234,7 @@ pip install -r requirements.txt
 ## Hướng dẫn chạy chương trình
 1. Cài đặt thư viện:
 ```
-python app_dash.py
+
 ```
 
 2. Chuẩn bị dữ liệu: Đặt file LC_loans_granting_model_dataset.csv vào thư mục data/LC_loans_granting_model_dataset.csv (nguồn dataset Lending Club, cần đảm bảo có đủ trước khi chạy).
@@ -250,6 +250,11 @@ src/evaluation.ipynb
 - Sau khi 4 phần hoàn tất, mở và chạy src/main.ipynb để tổng hợp và xuất ra bảng kết quả chính thức của toàn bộ thí nghiệm.
 
 4. Khởi chạy Web Dashboard (demo giao diện):
+- Chỉ chạy 1 lần khi khởi tạo
+```
+python seed_db.py
+```
+- Sau đó chạy:
 ```
 python app_dash.py
 ```
