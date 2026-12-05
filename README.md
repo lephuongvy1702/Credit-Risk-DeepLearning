@@ -9,6 +9,7 @@
 | **Google Docs** | Báo cáo đồ án | https://docs.google.com/document/d/19ZohfNMTngv9dINEHTeTjoW36yMCVzdRKPzzhSJR9jc/edit?usp=sharing |
 | **Canva** | Slide thuyết trình | https://canva.link/tyhrf4ocbxjxp8c |
 | **Google Sheets** | Kế hoạch nghiên cứu | https://docs.google.com/spreadsheets/d/16LWSVcwduq2dVs2PU0UvMCItVQE5rw_LtFmuILKX3zI/edit?usp=sharing |
+| **Canva** | Poster | https://canva.link/mclowox2l25c44t |
 
 
 
