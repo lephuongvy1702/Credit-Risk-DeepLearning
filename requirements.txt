@@ -1,0 +1,67 @@
+# ==============================================================================
+#  LC Loan Granting Model — Deep Learning & Machine Learning Notebook
+#  File      : deep_learning.ipynb
+#  Python    : 3.10 – 3.13   (notebook được chạy với Python 3.13)
+#
+#  Cài đặt   : pip install -r requirements.txt
+#  Khuyến nghị: dùng môi trường ảo trước khi cài
+#      python -m venv .venv
+#      source .venv/bin/activate        # Windows: .venv\Scripts\activate
+# ==============================================================================
+
+
+# ------------------------------------------------------------------------------
+#  Deep Learning
+#  PyTorch: nn, optim, Dataset, DataLoader, TensorDataset, save/load checkpoint
+# ------------------------------------------------------------------------------
+torch>=2.5.0,<3.0
+
+
+# ------------------------------------------------------------------------------
+#  Machine Learning
+#  LogisticRegression, RandomForest, MLPClassifier, metrics, calibration_curve,
+#  preprocessing (Scaler / Encoder / Imputer), train_test_split
+# ------------------------------------------------------------------------------
+scikit-learn>=1.5.2,<2.0
+joblib>=1.4.2,<2.0              # lưu / nạp mô hình (joblib.dump / joblib.load)
+
+
+# ------------------------------------------------------------------------------
+#  Xử lý dữ liệu & tính toán khoa học
+# ------------------------------------------------------------------------------
+numpy>=2.1.0,<3.0
+pandas>=2.2.3,<3.0
+scipy>=1.14.1,<2.0              # scipy.stats
+
+
+# ------------------------------------------------------------------------------
+#  Trực quan hoá
+# ------------------------------------------------------------------------------
+matplotlib>=3.9.2,<4.0
+seaborn>=0.13.2,<1.0
+pillow>=11.0.0                  # PIL.Image — mở / hiển thị ảnh biểu đồ đã lưu
+
+
+# ------------------------------------------------------------------------------
+#  Jupyter — để chạy file .ipynb
+# ------------------------------------------------------------------------------
+notebook>=7.2.0
+ipykernel>=6.29.5
+ipywidgets>=8.1.5               # thanh tiến trình / widget tương tác
+
+
+# ==============================================================================
+#  Ghi chú
+# ------------------------------------------------------------------------------
+#  • Các module có sẵn trong Python (copy, json, os, warnings) không cần cài.
+#
+#  • PyTorch bản CPU-only (nhẹ hơn, không cần GPU):
+#        pip install torch --index-url https://download.pytorch.org/whl/cpu
+#
+#  • PyTorch bản GPU (CUDA): chọn lệnh phù hợp với máy tại
+#        https://pytorch.org/get-started/locally/
+#
+#  • Từ PyTorch 2.6, torch.load() mặc định weights_only=True. Nếu checkpoint
+#    có lưu thêm đối tượng ngoài tensor, cần thêm weights_only=False (chỉ làm
+#    vậy với file bạn tự tạo và tin tưởng).
+# ==============================================================================
