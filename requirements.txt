@@ -1,9 +1,11 @@
 # ==============================================================================
-#  LC Loan Granting Model — Deep Learning & Machine Learning Notebook
-#  File      : deep_learning.ipynb
+#  LC Loan Granting Model — Deep Learning Notebook + Dash Web App
+#  Files     : deep_learning.ipynb  ·  app_dash1.py
 #  Python    : 3.10 – 3.13   (notebook được chạy với Python 3.13)
 #
 #  Cài đặt   : pip install -r requirements.txt
+#  Chạy app  : python app_dash1.py      →  http://127.0.0.1:8050
+#
 #  Khuyến nghị: dùng môi trường ảo trước khi cài
 #      python -m venv .venv
 #      source .venv/bin/activate        # Windows: .venv\Scripts\activate
@@ -11,23 +13,33 @@
 
 
 # ------------------------------------------------------------------------------
-#  Deep Learning
+#  Web App / Dashboard                                          [app_dash1.py]
+#  Dash + Bootstrap (theme DARKLY) + biểu đồ Plotly Express
+# ------------------------------------------------------------------------------
+dash>=2.18.0,<4.0
+dash-bootstrap-components>=1.6.0,<3.0
+plotly>=5.24.0,<7.0
+
+
+# ------------------------------------------------------------------------------
+#  Deep Learning                                      [notebook + app_dash1.py]
 #  PyTorch: nn, optim, Dataset, DataLoader, TensorDataset, save/load checkpoint
 # ------------------------------------------------------------------------------
 torch>=2.5.0,<3.0
 
 
 # ------------------------------------------------------------------------------
-#  Machine Learning
+#  Machine Learning                                   [notebook + app_dash1.py]
 #  LogisticRegression, RandomForest, MLPClassifier, metrics, calibration_curve,
 #  preprocessing (Scaler / Encoder / Imputer), train_test_split
+#  App cần scikit-learn để nạp scaler.pkl bằng joblib.load
 # ------------------------------------------------------------------------------
 scikit-learn>=1.5.2,<2.0
 joblib>=1.4.2,<2.0              # lưu / nạp mô hình (joblib.dump / joblib.load)
 
 
 # ------------------------------------------------------------------------------
-#  Xử lý dữ liệu & tính toán khoa học
+#  Xử lý dữ liệu & tính toán khoa học                 [notebook + app_dash1.py]
 # ------------------------------------------------------------------------------
 numpy>=2.1.0,<3.0
 pandas>=2.2.3,<3.0
@@ -35,7 +47,7 @@ scipy>=1.14.1,<2.0              # scipy.stats
 
 
 # ------------------------------------------------------------------------------
-#  Trực quan hoá
+#  Trực quan hoá                                                    [notebook]
 # ------------------------------------------------------------------------------
 matplotlib>=3.9.2,<4.0
 seaborn>=0.13.2,<1.0
@@ -43,7 +55,7 @@ pillow>=11.0.0                  # PIL.Image — mở / hiển thị ảnh biểu
 
 
 # ------------------------------------------------------------------------------
-#  Jupyter — để chạy file .ipynb
+#  Jupyter — để chạy file .ipynb                                    [notebook]
 # ------------------------------------------------------------------------------
 notebook>=7.2.0
 ipykernel>=6.29.5
@@ -53,9 +65,14 @@ ipywidgets>=8.1.5               # thanh tiến trình / widget tương tác
 # ==============================================================================
 #  Ghi chú
 # ------------------------------------------------------------------------------
-#  • Các module có sẵn trong Python (copy, json, os, warnings) không cần cài.
+#  • Các module có sẵn trong Python (copy, json, os, random, sqlite3, datetime,
+#    pathlib, warnings) không cần cài.
 #
-#  • PyTorch bản CPU-only (nhẹ hơn, không cần GPU):
+#  • app_dash1.py nạp model từ thư mục MODELS_DIR, cần có sẵn các file:
+#        feature_columns.pkl · scaler.pkl · best_model.pth
+#    (tạo ra khi chạy notebook huấn luyện).
+#
+#  • PyTorch bản CPU-only (nhẹ hơn, không cần GPU; app đã nạp model bằng CPU):
 #        pip install torch --index-url https://download.pytorch.org/whl/cpu
 #
 #  • PyTorch bản GPU (CUDA): chọn lệnh phù hợp với máy tại
@@ -64,4 +81,9 @@ ipywidgets>=8.1.5               # thanh tiến trình / widget tương tác
 #  • Từ PyTorch 2.6, torch.load() mặc định weights_only=True. Nếu checkpoint
 #    có lưu thêm đối tượng ngoài tensor, cần thêm weights_only=False (chỉ làm
 #    vậy với file bạn tự tạo và tin tưởng).
+#
+#  • app.run(debug=True) chỉ dùng khi phát triển. Khi triển khai thật nên chạy
+#    bằng server production, ví dụ:  pip install gunicorn
+#        gunicorn app_dash1:server
+#    (cần thêm dòng  server = app.server  trong app_dash1.py)
 # ==============================================================================
