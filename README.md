@@ -1,6 +1,6 @@
 # Xây dựng Hệ thống Hỗ trợ Quyết định Thẩm định Rủi ro Tín dụng Tự động dựa trên Kiến trúc Học sâu (Residual MLP) và Thang điểm Tín dụng PDO
 
-**Công nghệ:** Python, PyTorch, Scikit-Learn, Dash (Plotly), SQLite
+**Công nghệ:** Python, PyTorch, Scikit-Learn, Streamlit, SQLite
 
 ## Tài nguyên & Liên kết dự án
 
