@@ -20,7 +20,7 @@
 |Nguyễn Văn Hậu|Module 2|Mô hình Baseline (Logistic Regression, Random Forest) & Feature Importance (RQ1)
 |Lê Phương Vy|Module 3 & Tích hợp Dashboard|Mô hình Deep Learning (ResidualMLP PyTorch) & tích hợp app_dash.py
 |Nguyễn Thị Minh Thùy|Module 4|Đánh giá chuyên sâu (ROC-AUC, PR-AUC, Calibration Curve), Ablation Studies (RQ2, RQ3) & Threshold Tuning
-|Cả nhóm|src/main.ipynb & Module 5|Chạy tổng hợp bảng kết quả chính thức trên src/main.ipynb & hoàn thiện Web Dashboard (PDO, SQLite)
+|Cả nhóm|src/main.ipynb & Web Dashboard|Chạy tổng hợp bảng kết quả chính thức trên src/main.ipynb & hoàn thiện Web Dashboard (PDO, SQLite)
 
 ## Cấu trúc thư mục
 ```text
